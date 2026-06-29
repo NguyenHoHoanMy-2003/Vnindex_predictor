@@ -28,4 +28,4 @@ cd frontend
 npm install
 npm run dev
 ```
-
+### Sau khi chạy web thì upload file VNIndex.csv có sẵn trong thư mục data ở backend 
