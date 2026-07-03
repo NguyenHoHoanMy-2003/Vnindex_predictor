@@ -159,18 +159,18 @@ function App() {
           fileName: file.name
         }));
         
-        alert(`✅ Upload thành công! ${sortedData.length} dòng dữ liệu đã được tải.`);
+        alert(`✅ Upload successful! ${sortedData.length} lines of data have been downloaded.`);
       } else {
-        alert('❌ Upload thất bại: ' + (response.data.error || 'Lỗi không xác định'));
+        alert('❌ Upload failed: ' + (response.data.error || 'Undefined error'));
       }
     } catch (error) {
       console.error('Upload failed:', error);
       if (error.response) {
-        alert(`❌ Upload thất bại: ${error.response.data?.error || error.message}`);
+        alert(`❌ Upload failed: ${error.response.data?.error || error.message}`);
       } else if (error.request) {
-        alert('❌ Không thể kết nối đến server. Vui lòng đảm bảo backend đang chạy trên port 8000.');
+        alert('❌ Cannot connect to server. Please ensure the backend is running on port 8000.');
       } else {
-        alert('❌ Upload thất bại: ' + error.message);
+        alert('❌ Upload failed: ' + error.message);
       }
     }
     setLoading(false);
@@ -178,7 +178,7 @@ function App() {
 
   const handleForecast = async (forecastDate, modelType) => {
     if (!uploadedData) {
-      alert('⚠️ Vui lòng upload dữ liệu trước');
+      alert('⚠️ Please upload data first');
       return;
     }
 
@@ -203,18 +203,18 @@ function App() {
       if (response.data.success) {
         setForecastResult(response.data);
         fetchHistory();
-        alert('✅ Dự đoán hoàn tất!');
+        alert('✅ Forecast completed successfully!');
       } else {
-        alert('❌ Dự đoán thất bại: ' + (response.data.error || 'Lỗi không xác định'));
+        alert('❌ Forecast failed: ' + (response.data.error || 'Undefined error'));
       }
     } catch (error) {
       console.error('Forecast failed:', error);
       if (error.response) {
-        alert(`❌ Dự đoán thất bại: ${error.response.data?.error || error.message}`);
+        alert(`❌ Forecast failed: ${error.response.data?.error || error.message}`);
       } else if (error.request) {
-        alert('❌ Không thể kết nối đến server. Vui lòng kiểm tra backend.');
+        alert('❌ Cannot connect to server. Please ensure the backend is running on port 8000.');
       } else {
-        alert('❌ Dự đoán thất bại: ' + error.message);
+        alert('❌ Forecast failed: ' + error.message);
       }
     }
     setLoading(false);
@@ -229,7 +229,7 @@ function App() {
     setChartData(null);
     setForecastResult(null);
     setLastDate(null); // Reset lastDate
-    alert('🗑️ Đã xóa dữ liệu upload.');
+    alert('🗑️ Upload data has been deleted.');
   };
 
   return (
