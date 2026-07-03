@@ -206,15 +206,15 @@ function ForecastControls({ onForecast, loading, models, hasData, lastDate }) {
             gap: '2px'
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-              <span>✅</span>
-              <span>Dự báo T+1 là ngày <strong>{t1Date}</strong></span>
+              <span></span>
+              <span>The forecast for T+1 is <strong>{t1Date}</strong></span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '4px', opacity: 0.7 }}>
-              <span>📊</span>
+              <span></span>
               <span>Max: <strong>{maxDate}</strong></span>
             </div>  
             <div style={{ display: 'flex', alignItems: 'center', gap: '4px', opacity: 0.7 }}>
-              <span>📊</span>
+              <span></span>
               <span>Min: <strong>{minDate}</strong></span>
             </div>
           </div>

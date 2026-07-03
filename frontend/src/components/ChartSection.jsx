@@ -213,7 +213,7 @@ function ChartSection({ data, forecastResult, uploadedData, history }) {
     });
     
     datasets.push({
-      label: '🩷 LSTM Forecast',
+      label: '🟡 LSTM Forecast',
       data: lstmData,
       borderColor: 'transparent',
       backgroundColor: 'transparent',
@@ -229,7 +229,7 @@ function ChartSection({ data, forecastResult, uploadedData, history }) {
         const index = context.dataIndex;
         if (lstmData[index] !== null && lstmData[index] !== undefined) {
           const point = lstmPoints.find(p => p.date === chartLabels[index]);
-          return point?.isNew ? '#db2777' : '#ec4899'; // Hồng đậm cho mới, hồng cho cũ
+          return point?.isNew ? '#db2777' : '#FFFF00'; // Hồng đậm cho mới, hồng cho cũ
         }
         return 'transparent';
       },
@@ -295,7 +295,7 @@ function ChartSection({ data, forecastResult, uploadedData, history }) {
     });
     
     datasets.push({
-      label: '📊 Actual',
+      label: '🟢 Actual',
       data: actualData,
       borderColor: 'transparent',
       backgroundColor: 'transparent',
@@ -465,15 +465,15 @@ function ChartSection({ data, forecastResult, uploadedData, history }) {
         }}>
           <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
             <span style={{ display: 'inline-block', width: '12px', height: '12px', borderRadius: '50%', background: '#ef4444', border: '1px solid white' }}></span>
-            ARDL (Đỏ)
+            ARDL (Red)
           </span>
           <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-            <span style={{ display: 'inline-block', width: '12px', height: '12px', borderRadius: '50%', background: '#ec4899', border: '1px solid white' }}></span>
-            LSTM (Hồng)
+            <span style={{ display: 'inline-block', width: '12px', height: '12px', borderRadius: '50%', background: '#FFFF00', border: '1px solid white' }}></span>
+            LSTM (Pink)
           </span>
           <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
             <span style={{ display: 'inline-block', width: '12px', height: '12px', borderRadius: '50%', background: '#10b981', border: '1px solid white' }}></span>
-            Thực tế
+            Actual
           </span>
         </div>
       )}
